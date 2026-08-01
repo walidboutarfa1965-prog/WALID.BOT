@@ -22,7 +22,6 @@ def send_telegram_message(message):
 
 def telegram_listener():
     offset = None
-    
     while True:
         try:
             url = f"https://api.telegram.org/bot{Config.TELEGRAM_TOKEN}/getUpdates"

@@ -1,6 +1,6 @@
 """
 ====================================================================
-📋 LOGGER - نظام السجلات المتقدم
+📋 LOGGER - نظام سجلات متقدم
 ====================================================================
 """
 
@@ -10,47 +10,37 @@ import os
 from datetime import datetime
 
 class Logger:
-    """نظام سجلات متقدم"""
-    
-    def __init__(self, name="meme_bot"):
+    def __init__(self, name="trading_bot"):
         self.logger = logging.getLogger(name)
         self.logger.setLevel(logging.INFO)
         
-        # التأكد من وجود مجلد logs
         os.makedirs('logs', exist_ok=True)
         
-        # تنسيق السجلات
         formatter = logging.Formatter(
             '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
             datefmt='%Y-%m-%d %H:%M:%S'
         )
         
-        # معالج للملف
-        file_handler = logging.FileHandler(
-            f'logs/{name}.log', 
-            encoding='utf-8'
-        )
+        # ملف السجلات الرئيسي
+        file_handler = logging.FileHandler(f'logs/{name}.log', encoding='utf-8')
         file_handler.setFormatter(formatter)
         
-        # معالج للطرفية
+        # ملف الأخطاء
+        error_handler = logging.FileHandler('logs/errors.log', encoding='utf-8')
+        error_handler.setLevel(logging.ERROR)
+        error_handler.setFormatter(formatter)
+        
+        # الطرفية
         console_handler = logging.StreamHandler(sys.stdout)
         console_handler.setFormatter(formatter)
         
-        # إضافة المعالجات
         self.logger.addHandler(file_handler)
+        self.logger.addHandler(error_handler)
         self.logger.addHandler(console_handler)
     
-    def info(self, message):
-        self.logger.info(message)
-    
-    def error(self, message):
-        self.logger.error(message)
-    
-    def warning(self, message):
-        self.logger.warning(message)
-    
-    def debug(self, message):
-        self.logger.debug(message)
+    def info(self, msg): self.logger.info(msg)
+    def error(self, msg): self.logger.error(msg)
+    def warning(self, msg): self.logger.warning(msg)
+    def debug(self, msg): self.logger.debug(msg)
 
-# إنشاء كائن واحد للاستخدام
 logger = Logger()
